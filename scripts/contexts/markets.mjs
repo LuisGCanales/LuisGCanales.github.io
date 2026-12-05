@@ -20,7 +20,7 @@ export function renderMarkets({ layout, email, projectCards, projects }, context
   const curve = curvePath + '?from=' + context.id;
   const cvLink = `<a class="button button-secondary" href="${context.cv}" target="_blank" rel="noopener">View Global Markets CV</a>`;
   const researchSummaries = {
-    '/work/usdmxn/': 'Distinguish broad dollar moves, relative rates and Mexico-specific developments when framing FX scenarios. The research design is defined and empirical analysis is in development.',
+    '/work/usdmxn/': 'Put peso moves in context for FX conversations: compare emerging-market currencies, rates and risk around the November episode, then see how the research will support recurring market briefs.',
     '/work/mexican-derivatives-regulation/': 'Examine how clearing, margin rules and market access shape the conditions under which derivatives can trade and transfer risk. The public work sets out the institutional framework and working hypotheses.',
   };
   const research = projects.map((project) => ({
