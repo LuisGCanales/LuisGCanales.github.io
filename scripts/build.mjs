@@ -4,6 +4,7 @@ import { investmentBankingContext, renderInvestmentBanking } from './contexts/in
 import { marketsContext, renderMarkets } from './contexts/markets.mjs';
 import { curvePath } from './implementations/yield-curve-evidence.mjs';
 import { curveRequiredAssets, renderYieldCurve } from './implementations/yield-curve.mjs';
+import { mxnProject, renderUsdMxn } from './usdmxn.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const siteUrl = 'https://luisgcanales.github.io';
@@ -15,15 +16,7 @@ const assetVersion = '20261123-markets';
 const contexts = [investmentBankingContext, marketsContext];
 
 const projects = [
-  {
-    number: '01',
-    title: 'USD/MXN Macro-Financial Decision Framework',
-    href: '/work/usdmxn/',
-    description:
-      'A structured framework for evaluating how global conditions, relative monetary incentives, and Mexico-specific information relate to USD/MXN—designed for market interpretation, risk assessment, and scenario analysis.',
-    tags: ['Markets', 'FX', 'Macro-Finance'],
-    status: 'Analysis in development',
-  },
+  mxnProject,
   {
     number: '02',
     title: 'Mexican Derivatives Market &amp; Regulation',
@@ -35,7 +28,7 @@ const projects = [
   },
 ];
 
-function head({ title, description, path, image, robots, socialSiteName, styleVersion = assetVersion }) {
+function head({ title, description, path, image, imageAlt, robots, socialSiteName, styleVersion = assetVersion }) {
   const canonical = `${siteUrl}${path}`;
   const imageUrl = `${siteUrl}${image}`;
   return `<!DOCTYPE html>
@@ -58,12 +51,12 @@ function head({ title, description, path, image, robots, socialSiteName, styleVe
   <meta property="og:image" content="${imageUrl}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${title}">
+  <meta property="og:image:alt" content="${imageAlt || title}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${imageUrl}">
-  <script type="application/ld+json">${JSON.stringify({
+  ${imageAlt ? `<meta name="twitter:image:alt" content="${imageAlt}">\n  ` : ''}<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Luis Canales',
@@ -193,7 +186,7 @@ const home = layout(
           <p class="section-index">01 / Selected work</p>
           <h2>Questions worth structuring.</h2>
         </div>
-        <p>Current work examines how macro-financial forces shape USD/MXN and how institutional design influences Mexico’s derivatives market. Both projects are active research frameworks with evidence standards defined before public findings are claimed.</p>
+        <p>Current work examines the peso across FX, rates and risk markets, and how institutional design influences Mexico’s derivatives market. The peso study includes exploratory evidence; both projects distinguish open questions from tested findings.</p>
       </div>
       ${projectCards()}
     </div>
@@ -272,177 +265,7 @@ const about = layout(
   </section>`,
 );
 
-const usdmxn = layout(
-  {
-    title: 'USD/MXN Macro-Financial Decision Framework — Luis Canales',
-    description:
-      'A research framework for separating global, relative monetary, and Mexico-specific information in USD/MXN analysis.',
-    path: '/work/usdmxn/',
-    image: '/assets/images/og-usdmxn.jpg',
-  },
-  'work',
-  `<section class="project-hero">
-    <div class="shell project-hero-grid">
-      <div>
-        <p class="eyebrow">Markets · FX · Macro-Finance</p>
-        <h1>USD/MXN Macro-Financial Decision Framework</h1>
-        <p class="project-deck">Separating global market forces, relative monetary conditions, Mexico-specific information, and residual FX risk to support more disciplined institutional judgment.</p>
-      </div>
-      <div class="project-side">
-        <span class="status">Research design complete</span>
-        <dl>
-          <div><dt>Stage</dt><dd>Analysis in development</dd></div>
-          <div><dt>Primary role</dt><dd>Decision support, not a trading signal</dd></div>
-          <div><dt>Analytical horizons</dt><dd>Short run · Regimes · Medium run</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-  <div class="project-note">
-    <div class="shell"><strong>Current public scope</strong><p>The research question, analytical architecture, decision-support framework, and data methodology are defined. Empirical findings will be added only after the analysis has been rebuilt and validated under the current research design.</p></div>
-  </div>
-  <div class="article-shell">
-    <section class="content-section">
-      <div><p class="section-index">01</p><h2>The question</h2></div>
-      <div><p class="lead-question">Within a pre-specified set of economically plausible factors, how can global market conditions, relative monetary incentives, and Mexico-specific information help characterize USD/MXN—and when does the peso materially depart from those broader relationships?</p></div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">02</p><h2>Why it matters</h2></div>
-      <div>
-        <p>The same USD/MXN move can imply very different things depending on whether it reflects broad dollar strength, global risk conditions, relative rates, or information specific to Mexico.</p>
-        <p>Distinguishing those channels can improve market interpretation, FX scenario design, exposure monitoring, and the context surrounding structuring, portfolio, risk, treasury, or corporate decisions. The objective is to organize the information set—not to force the exchange rate into a single narrative.</p>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">03</p><h2>Decision framework</h2></div>
-      <div>
-        <figure class="research-visual fx-architecture" aria-labelledby="fx-visual-title" aria-describedby="fx-visual-caption">
-          <header class="visual-header">
-            <p class="visual-label">Research architecture</p>
-            <h3 id="fx-visual-title">From common market conditions to movement requiring further analysis.</h3>
-          </header>
-          <div class="fx-core-flow">
-            <div class="fx-inputs">
-              <div class="diagram-node">
-                <span class="node-index">01A</span>
-                <strong>Global market conditions</strong>
-                <p>Broad dollar, risk, volatility, yields, and commodities.</p>
-              </div>
-              <div class="diagram-node">
-                <span class="node-index">01B</span>
-                <strong>Comparable currencies</strong>
-                <p>Shared movement across a pre-defined peer set.</p>
-              </div>
-            </div>
-            <div class="diagram-connector" aria-hidden="true"><span>Build</span><b>→</b></div>
-            <div class="diagram-node diagram-node-benchmark">
-              <span class="node-index">02</span>
-              <strong>Synthetic MXN Benchmark</strong>
-              <p>A reference conditional on the defined information set.</p>
-            </div>
-            <div class="diagram-connector" aria-hidden="true"><span>Assess</span><b>→</b></div>
-            <div class="fx-diagnostic">
-              <div class="diagram-node">
-                <span class="node-index">03</span>
-                <strong>Observed USD/MXN vs benchmark</strong>
-              </div>
-              <div class="diagnostic-link" aria-hidden="true">↓</div>
-              <div class="diagram-node diagram-node-residual">
-                <span class="node-index">04</span>
-                <strong>Residual / departure</strong>
-                <p>Movement not captured by the current benchmark.</p>
-              </div>
-              <div class="diagnostic-link" aria-hidden="true">↓</div>
-              <div class="diagram-node">
-                <span class="node-index">05</span>
-                <strong>Further analysis</strong>
-                <p>Incremental factors, regimes, events, and horizon-specific context.</p>
-              </div>
-            </div>
-          </div>
-          <div class="analysis-layers">
-            <p class="visual-label">Additional analytical layers</p>
-            <div class="layer-grid">
-              <div class="layer-item"><strong>Relative monetary conditions</strong><span>Mexico–U.S. rates, expected paths, real-rate measures, and carry conditions.</span></div>
-              <div class="layer-item"><strong>Mexico-specific information</strong><span>Sovereign risk, positioning, flows, and fiscal or institutional developments.</span></div>
-              <div class="layer-item"><strong>Event layer</strong><span>Pre-defined monetary, macro, trade, fiscal, credit, and institutional events.</span></div>
-              <div class="layer-item"><strong>Medium-term context</strong><span>Lower-frequency macro-financial relationships assessed separately.</span></div>
-            </div>
-          </div>
-          <figcaption id="fx-visual-caption"><strong>Interpretation guardrail</strong> Residual movement is not automatically a Mexico-specific causal shock. It is a diagnostic starting point for further analysis.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">04</p><h2>Information set</h2></div>
-      <div class="cards-grid">
-        <article class="info-card"><p class="card-label">Global</p><h3>Common financial conditions</h3><p>Broad dollar conditions, equity risk, volatility, Treasury yields, commodities, and comparable currencies.</p></article>
-        <article class="info-card"><p class="card-label">Relative</p><h3>Mexico–U.S. incentives</h3><p>Policy-rate differentials, expected paths, real-rate measures, curve conditions, and carry proxies.</p></article>
-        <article class="info-card"><p class="card-label">Mexico-specific</p><h3>Domestic information</h3><p>Sovereign risk, positioning, flows, trade, fiscal conditions, activity, and institutional developments.</p></article>
-        <article class="info-card"><p class="card-label">Events</p><h3>Discrete information</h3><p>Monetary, macroeconomic, trade, fiscal, credit, and institutional events with documented timing.</p></article>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">05</p><h2>Questions under investigation</h2></div>
-      <ul class="question-list">
-        <li>How much of USD/MXN movement is common to broader global conditions?</li>
-        <li>When does MXN materially depart from a global and peer-currency benchmark?</li>
-        <li>Do relative monetary conditions add information beyond global factors?</li>
-        <li>Do Mexico-specific factors add incremental and out-of-sample information?</li>
-        <li>Does MXN sensitivity change across risk, carry, volatility, or dollar regimes?</li>
-        <li>Are observed levels consistent with medium-term macro-financial relationships?</li>
-      </ul>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">06</p><h2>Decision relevance</h2></div>
-      <div class="cards-grid">
-        <article class="info-card"><p class="card-label">Markets &amp; research</p><p>Structure move attribution, factor sensitivity, regime monitoring, and the interpretation of dislocations.</p></article>
-        <article class="info-card"><p class="card-label">Structuring &amp; treasury</p><p>Improve the context used to define scenarios, discuss hedges, and evaluate FX-linked exposures.</p></article>
-        <article class="info-card"><p class="card-label">Risk &amp; portfolios</p><p>Map factor exposure, stress combinations, correlation breakdown, and residual risk.</p></article>
-        <article class="info-card"><p class="card-label">Corporate banking</p><p>Connect plausible FX scenarios with debt service, liquidity, imported inputs, exports, and hedge discussions.</p></article>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">07</p><h2>Current analytical approach</h2></div>
-      <div>
-        <p>Variables are selected using economic rationale before the principal analysis. The data design treats temporal alignment as part of the methodology: market returns are calculated over common intervals, policy rates are treated as state variables, and low-frequency macro data are not converted into artificial daily observations.</p>
-        <p>The planned model hierarchy combines a parsimonious baseline with robustness specifications, expanding-window out-of-sample evaluation, nested factor blocks, regime analysis, structured event research, and a separate lower-frequency equilibrium layer.</p>
-        <div class="principle-box"><strong>Evidence boundary</strong><p>Association, incremental explanatory information, predictive performance, equilibrium relationships, and causal effects are treated as different forms of evidence. Causal language is reserved for modules with a defensible identification strategy.</p></div>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">08</p><h2>Current development</h2></div>
-      <div>
-        <ul class="clean-list">
-          <li>Research questions, scope, factor taxonomy, and inferential hierarchy defined.</li>
-          <li>Decision-support architecture and institutional use cases structured.</li>
-          <li>Calendar-aware alignment and variable-transformation rules specified.</li>
-          <li>Initial data universe and future factor families documented.</li>
-          <li>Reusable data, transformation, visualization, and repository infrastructure established.</li>
-        </ul>
-        <p class="space-top-lg">An earlier exploration helped originate the project and build part of that infrastructure, but it preceded the current methodology. Its statistics are therefore not presented as findings.</p>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">09</p><h2>Limitations</h2></div>
-      <div>
-        <p>The framework is intended for empirical decision support rather than deterministic forecasting. Results will remain conditional on the selected variables, transformations, sample, and model specification.</p>
-        <p>Unexplained movement may reflect omitted variables, positioning, liquidity, market microstructure, asynchronous observations, private information, measurement error, or irreducible noise. A benchmark residual will not be converted automatically into a causal narrative.</p>
-      </div>
-    </section>
-    <section class="content-section">
-      <div><p class="section-index">10</p><h2>Next milestone</h2></div>
-      <ol class="number-list">
-        <li>Complete and validate the calendar-aware data layer.</li>
-        <li>Rebuild dependence analysis under the current design.</li>
-        <li>Implement and evaluate the out-of-sample Synthetic MXN Benchmark.</li>
-        <li>Test the first incremental factor block and its stability.</li>
-        <li>Produce reproducible figures directly from the current pipeline.</li>
-        <li>Review every public claim against the resulting evidence.</li>
-      </ol>
-    </section>
-  </div>`,
-);
+const usdmxn = renderUsdMxn({ layout });
 
 const derivatives = layout(
   {
@@ -639,7 +462,12 @@ const pages = new Map([
   ],
 ]);
 
-const requiredAssets = [...contexts.map(({ cv }) => cv), ...curveRequiredAssets];
+const requiredAssets = [
+  ...contexts.map(({ cv }) => cv),
+  ...curveRequiredAssets,
+  '/assets/images/og-usdmxn-cross-asset.jpg',
+  '/assets/images/usdmxn/us_nominal_yield_change_components.svg',
+];
 if (investmentBankingContext.flagship) requiredAssets.push(investmentBankingContext.flagship.href);
 for (const href of requiredAssets) {
   const relativePath = href.slice(1) + (href.endsWith('/') ? 'index.html' : '');

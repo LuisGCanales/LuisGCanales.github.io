@@ -1451,6 +1451,37 @@ img {
 .curve-page .curve-downloads { margin-top: 1.5rem; }
 .curve-page section[id], .markets-page section[id] { scroll-margin-top: 1.5rem; }
 
+.mxn-page .project-hero h1 { font-size: clamp(2.65rem, 5.4vw, 5.35rem); text-wrap: balance; overflow-wrap: anywhere; }
+.mxn-page [id] { scroll-margin-top: 1.5rem; }
+.mxn-page .content-section > * { min-width: 0; }
+.mxn-page .content-section > div > h3 { margin-top: 1.5rem; }
+.mxn-page .mxn-after-question { margin-top: 1.6rem; }
+.mxn-jump ul { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.mxn-jump a, .mxn-page .content-section a { color: var(--copper-bright); }
+.mxn-page .mxn-figure { margin-block: 1.5rem; padding: clamp(.75rem, 2vw, 1.25rem); }
+.mxn-figure-link, .mxn-figure img { display: block; }
+.mxn-figure img { width: 100%; height: auto; }
+.mxn-figure-mobile { display: none; }
+.mxn-flow ol { list-style: decimal-leading-zero inside; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 0; }
+.mxn-flow li { padding-block: .8rem; border-top: 1px solid var(--copper-soft); }
+.mxn-flow li::marker { color: var(--copper); }
+.mxn-flow span { display: block; color: var(--slate); font-size: .93rem; }
+.mxn-editorial-list { margin: 1.6rem 0 0; }
+.mxn-editorial-list dt { border-top: 1px solid var(--line); padding-top: .95rem; font-family: var(--serif); font-size: 1.35rem; line-height: 1.25; }
+.mxn-editorial-list dd { margin: .45rem 0 1.05rem; color: var(--ink-soft); }
+.mxn-details { border-block: 1px solid var(--line-strong); }
+.mxn-details summary { padding-block: .9rem; cursor: pointer; color: var(--copper-bright); }
+.mxn-details summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mxn-details[open] { padding-bottom: 1rem; }
+@media (max-width: 580px) {
+  .mxn-flow ol { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 650px), (min-width: 861px) and (max-width: 970px) {
+  .mxn-figure-link { display: none; }
+  .mxn-figure-mobile { display: block; }
+  .mxn-figure-mobile > a { display: inline-block; margin-top: .65rem; font-size: .9rem; }
+}
+
 @media (min-width: 861px) {
   body[data-entry-context="markets"] .site-nav { gap: 1.1rem; }
 }
