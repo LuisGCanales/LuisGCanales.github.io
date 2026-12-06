@@ -4,7 +4,7 @@ import { investmentBankingContext, renderInvestmentBanking } from './contexts/in
 import { marketsContext, renderMarkets } from './contexts/markets.mjs';
 import { curvePath } from './implementations/yield-curve-evidence.mjs';
 import { curveRequiredAssets, renderYieldCurve } from './implementations/yield-curve.mjs';
-import { mxnProject, renderUsdMxn } from './usdmxn.mjs';
+import { mxnProject, mxnSnapshotAssets, renderUsdMxn } from './usdmxn.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const siteUrl = 'https://luisgcanales.github.io';
@@ -467,6 +467,7 @@ const requiredAssets = [
   ...curveRequiredAssets,
   '/assets/images/og-usdmxn-cross-asset.jpg',
   '/assets/images/usdmxn/us_nominal_yield_change_components.svg',
+  ...mxnSnapshotAssets,
 ];
 if (investmentBankingContext.flagship) requiredAssets.push(investmentBankingContext.flagship.href);
 for (const href of requiredAssets) {
