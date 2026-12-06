@@ -1462,6 +1462,14 @@ img {
 .mxn-figure-link, .mxn-figure img { display: block; }
 .mxn-figure img { width: 100%; height: auto; }
 .mxn-figure-mobile { display: none; }
+.mxn-snapshot-scroll { overflow-x: auto; border: 1px solid var(--line); }
+.mxn-snapshot-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.mxn-snapshot .mxn-snapshot-hint { display: none; }
+.mxn-snapshot-credit { display: inline-block; margin-block: .45rem; font-size: .875rem; }
+@media (max-width: 680px) {
+  .mxn-snapshot .mxn-snapshot-hint { display: block; margin: 0 0 .55rem; font-size: .875rem; }
+  .mxn-snapshot-scroll img { width: 1240px; max-width: none; }
+}
 .mxn-flow ol { list-style: decimal-leading-zero inside; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 0; }
 .mxn-flow li { padding-block: .8rem; border-top: 1px solid var(--copper-soft); }
 .mxn-flow li::marker { color: var(--copper); }

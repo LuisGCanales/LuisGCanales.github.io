@@ -10,6 +10,29 @@ export const mxnProject = {
 const ratesSources = ['DGS5', 'DFII5', 'T5YIE', 'DGS10', 'DFII10', 'T10YIE']
   .map((id) => `<a href="https://fred.stlouisfed.org/series/${id}">${id}</a>`).join(' · ');
 
+const snapshotPath = '/assets/images/usdmxn/';
+const snapshots = {
+  november: 'november-9-13-cross-asset.webp',
+  spreads: 'mx-us-sovereign-yield-spreads-2026.webp',
+};
+export const mxnSnapshotAssets = Object.values(snapshots).map((file) => snapshotPath + file);
+
+function snapshot({ id, file, title, alt, note, sources }) {
+  const src = snapshotPath + file;
+  return `<figure class="research-visual mxn-figure mxn-snapshot" id="${id}">
+    <p class="mxn-snapshot-hint">Swipe or scroll sideways to read the full chart.</p>
+    <div class="mxn-snapshot-scroll" role="group" aria-labelledby="${id}-title" tabindex="0">
+      <img src="${src}" width="1538" height="901" loading="lazy" decoding="async" alt="${alt}">
+    </div>
+    <figcaption>
+      <strong id="${id}-title">${title}</strong><br>
+      ${note}<br>
+      <span class="mxn-snapshot-credit">Chart by <a href="https://www.tradingview.com/">TradingView</a> · ${sources}</span><br>
+      <a href="${src}" aria-label="Open original snapshot: ${title}">Open original snapshot</a>
+    </figcaption>
+  </figure>`;
+}
+
 function section(number, id, title, body) {
   return `<section class="content-section" aria-labelledby="${id}">
     <div><p class="section-index">${number}</p><h2 id="${id}">${title}</h2></div>
@@ -24,7 +47,7 @@ export function renderUsdMxn({ layout }) {
     path: mxnProject.href,
     image: '/assets/images/og-usdmxn-cross-asset.jpg',
     imageAlt: 'USD/MXN Macro-Financial &amp; Cross-Asset Framework by Luis Canales. Financial research, quantitative analysis and market intelligence.',
-    styleVersion: '20261204-mxn-cross-asset',
+    styleVersion: '20261205-mxn-snapshots',
   }, 'work', `<div class="mxn-page">
   <section class="project-hero">
     <div class="shell project-hero-grid">
@@ -60,8 +83,24 @@ export function renderUsdMxn({ layout }) {
       </div>`)}
     ${section('02', 'november-evidence', 'What November showed', `
       <p>From November 9 to 13, the exploratory TradingView reconstruction showed a stronger dollar index and higher US yield references. At the last accepted observations, USD/MXN was slightly lower from the common base while the USD crosses for BRL, ZAR, HUF, COP and CLP were higher. In local currency per dollar, a higher cross means local depreciation. The series did not necessarily end at the same time, so the contrast motivates a matched-interval test; it does not establish extraordinary resilience.</p>
+      ${snapshot({
+        id: 'november-cross-asset-chart',
+        file: snapshots.november,
+        title: 'November 9–13, 2026 · FX, US yields and volatility',
+        alt: 'Three chart panels show the peso holding near its starting level as peer USD crosses and the dollar index rise, US 2Y and 10Y yields rising, and VIX fluctuating around the three marked US releases.',
+        note: 'FX and the dollar index are cumulative percentage changes from a common starting observation; US yields are in percent and VIX in index points. Lines connect available observations across gaps for display. The last values need not share an endpoint.',
+        sources: 'FX_IDC currency pairs, ICE US Dollar Index (ICEUS_DLY:DXY), US 2Y and 10Y sovereign yield references and Cboe VIX. Reconstructed December 1, 2026.',
+      })}
       <h3>The bilateral yield advantage had narrowed</h3>
       <p>The broader 2026 rates review—not the four-day FX window—showed more compression at one year than at ten years in the marked Mexico–US nominal sovereign spreads. At the shorter tenor, Mexican yields fell as US yields rose. At ten years, the US increase exceeded the Mexican increase. The curve snapshots also showed that direction and magnitude depended on maturity. Neither the marked spread levels nor the curve snapshots are verified as simultaneous quotes, and a sovereign spread is not realized carry.</p>
+      ${snapshot({
+        id: 'mx-us-spreads-chart',
+        file: snapshots.spreads,
+        title: 'Mexico–US sovereign yield spreads · 2026 year to date',
+        alt: 'The one-year Mexico minus US sovereign yield spread narrows more than the ten-year spread over the displayed 2026 period.',
+        note: 'Mexico minus US nominal sovereign yields at 1Y (light blue) and 10Y (blue). The levels are in percentage points, not investment returns. This longer window gives context for November; it is not an event-window comparison.',
+        sources: 'TradingView sovereign yield references (MX01Y, US01Y, MX10Y, US10Y). Captured December 1, 2026.',
+      })}
       <h3>The US rates move was not uniform in its components</h3>
       <p>Higher real yields more than accounted for the rise in nominal yields between the marked levels, while inflation compensation fell. That motivates testing distinct FX exposures to these components rather than treating every rise in nominal yields as the same kind of news.</p>
       <figure class="research-visual mxn-figure">
