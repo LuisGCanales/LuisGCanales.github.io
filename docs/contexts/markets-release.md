@@ -63,4 +63,10 @@ Prepared on 7 December 2026 (Mexico City) against `master` at `9f31676`.
 
 ### Production record for the refinement
 
-Deployment and live checks are recorded after integration.
+[PR #8](https://github.com/LuisGCanales/LuisGCanales.github.io/pull/8) was squash-merged at `6770ef2a8ac9c1b334e5a340c304dfcae61b0aed`. The [GitHub Pages deployment](https://github.com/LuisGCanales/LuisGCanales.github.io/actions/runs/47996262496) completed successfully on 7 December 2026 (Mexico City).
+
+- The [Markets profile](https://luisgcanales.github.io/markets/) and [curve implementation](https://luisgcanales.github.io/implementations/yield-curve/) returned the reviewed HTML. All nine pages and 21 assets checked matched the release. The ten pinned GitHub source links were reachable.
+- Chromium rendered the deployed responses through a test proxy at 1440, 768, 390 and 320 CSS px. The profile, case and viewer were visually reviewed at desktop, tablet and phone widths. The viewer switched sheets by mouse and keyboard, and the narrow repricing table scrolled inside its container with all 15 rows available. Both pages stayed within the viewport.
+- The workbook button completed a download byte-identical to the reviewed XLSX. Its saved chart ranges, displayed sheet data and the viewer were reconciled to the public CSV-backed model before integration.
+- The Markets-to-curve and Markets-to-public-USD/MXN return paths worked. A fresh entry had no context bar, and Investment Banking retained its separate return path. The public CV, curves exhibits, home, canonical research, Investment Banking and Fixed Income Quant pages matched the expected bytes.
+- Original figures remain available at full size because some fine labels are small inline on phones. Market Perspectives uses existing public evidence. Approval of a new note and its exhibits is a separate step.
