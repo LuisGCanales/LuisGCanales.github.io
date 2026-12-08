@@ -4,7 +4,7 @@
 
 The context serves recruiters, traders, structurers and hiring managers evaluating Luis Canales for entry-level Global Markets roles. The immediate reference is the 2027 London Global Markets off-cycle posting (Job 210802065), a pooled process covering Trading, Structuring & Origination, Systematic Trading and Digital Markets. The attached posting calls out market monitoring, trade ideas, portfolio review, research and preparation for senior colleagues. Structuring & Origination is Luis's first preference, followed by Trading and Systematic Trading. The site should be reusable across firms and should not imply a desk assignment.
 
-The positioning is **Global Markets — FX, Rates & Derivatives**. Lead with how exposures, market conditions, product economics and risk connect. Give the reader the applied rates evidence and the matching CV immediately. Put the financial interpretation ahead of model design and source code.
+The positioning is **Luis Canales — Global Markets**, with Macro-Finance, FX & Rates, and Derivatives as the focus. Lead with the professional identity, portrait and links to selected work and the approved CV. Put financial interpretation ahead of model design and source code.
 
 ## Functional baseline and hiring gaps
 
@@ -18,15 +18,20 @@ The positioning is **Global Markets — FX, Rates & Derivatives**. Lead with how
 
 ## State A
 
-1. Hero with the Markets CV and the rates implementation. A compact summary explains the contribution in the language of pricing and risk.
-2. Financial workflow connecting exposures and market conditions to alternatives, pricing, stress scenarios, execution support and follow-up.
-3. Primary financial implementation with a real forward-recovery preview and a canonical page at `/implementations/yield-curve/`. The page provides inspectable inputs, nodes, repricing, interpretation and quote sensitivities. A compact paragraph from the approved CV describes the independent fixed-income valuation project in development.
-4. Simulated futures experience and links to the canonical USD/MXN and Mexican derivatives research pages. Both research links show the current stage.
-5. DXANDI professional execution, followed by financial training, contact and the Markets CV.
+1. The hero uses the portfolio portrait and gives equal access to selected work and the approved Markets CV.
+2. Market Perspectives links to the canonical public USD/MXN and Mexican derivatives studies. Their existing pages govern all claims and evidence status.
+3. Financial Products & Analytics connects exposures with pricing and sensitivities. Preserve the forward-recovery preview as supporting evidence and link to its canonical Financial Implementation. A short description from the approved CV covers independent fixed-income valuation work in development.
+4. Market & Professional Experience draws on the MexDer simulation, consulting delivery at DXANDI, and financial coursework. The closing paragraph states the institutional trading and structuring direction.
 
 The rates study is a reusable Financial Implementation. For fixed-income valuation, publish the instruments and calculations already covered by the approved CV and label the project in development. The public rates implementation supplies the inspectable evidence. The canonical public USD/MXN research page governs the research stage and claims.
 
 The curve evidence is tied to the public financial-implementations revision in the [evidence register](markets-evidence.md). The page makes the synthetic data, single-curve architecture, projected holiday calendar and validation scope visible. Supporting data and images retain provenance. The CV link already targets the intended route in both supplied versions.
+
+### Future Market Perspective
+
+**Beyond the Dollar: Understanding MXN’s Relative Performance** could be the first dated market note linked from Market Perspectives and the canonical public USD/MXN case. Use the existing editorial article layout. Give readers the observed market move and date window, the macro context, one or two approved cross-asset exhibits, competing explanations, implications for exposures and the variables or releases to monitor next. Label observations, hypotheses and the limits of each comparison. This would be a market interpretation piece within State A.
+
+To prepare it for review, request the approved date window and event timestamps, the written observation to substantiate, benchmark and FX quotation conventions, cleared figures or publishable aggregates with source credits, the methodology and its limitations, and the intended practical takeaway or monitoring list. Obtain specific approval of the final copy and each exhibit. The private workspace stays outside the site. No public note, route or placeholder is part of this release.
 
 ## State B
 
@@ -40,5 +45,5 @@ A case is eligible only once the recommendation, decision materials, controls an
 - The public site treats simulation, independent analysis, coursework and professional delivery according to their verified scope.
 - `/markets/` is directly accessible, self-canonical, `noindex, follow`, outside the public sitemap and disconnected from other targeted profiles.
 - Public content and baseline CVs retain their existing identity. Return navigation supports Markets and Investment Banking, including the query-parameter fallback when session storage is blocked.
-- The published implementation has a canonical URL, readable figures and units, inspectable data, visible limits and traceable links. The workbook, if included, consumes public results.
+- The published implementation has a canonical URL, readable figures and units, inspectable data, visible limits and traceable links. The permanently visible repricing table, the XLSX and the six-tab web viewer use the published results. Figures and tables can scroll internally where needed.
 - Build, link, evidence, PDF and responsive checks run before review. Release records distinguish the feature PR from deployment.

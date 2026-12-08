@@ -42,3 +42,25 @@ Prepared on 23 November 2026 and updated after the production review on 24 Novem
 | Portfolio and Investment Banking | The six existing main content blocks and two existing CVs matched the pre-merge live baseline byte for byte. The Investment Banking profile opened with its own CV link, and its journey to the public portfolio showed only the Investment Banking return link and led back to that profile. |
 
 [State B](markets.md#state-b) specifies the evidence required to add an integrated structuring case. This release covers State A.
+
+## State A editorial and visual refinement
+
+Prepared on 7 December 2026 (Mexico City) against `master` at `9f31676`.
+
+- Repositioned Markets around the candidate. The hero uses the existing portfolio portrait and links directly to the approved CV and selected work. Public research leads the evidence, followed by financial products, market experience, professional delivery and direction.
+- Condensed the curve article around the financial question, the two original exhibits and short interpretations. The 15-row repricing table is visible on load. The case links to the pinned methodology, assumptions, validation, contract and evidence paths.
+- Added a six-sheet viewer and seven native range-linked Excel charts. The inputs and pillar charts use contractual maturity or actual final payment measured from the effective date on ACT/360. Repricing uses the ±0.01 bp acceptance scale. Magnitude and locality have separate axes and three labelled methods. The CSV-backed tables supply the chart points in both formats. The viewer reads generated HTML and does not parse or recalculate XLSX in the browser.
+- The existing public USD/MXN case remains the source for its published evidence. The [future Market Perspective proposal](markets.md#future-market-perspective) is a planning section. The private research files, source data and new findings are outside this release.
+
+### Pre-merge checks for the refinement
+
+| Check | Result |
+| --- | --- |
+| Build and routing | Rebuilt static pages and ran Markets and Investment Banking checks. Verified portrait identity, hero links, section order, canonical routing, the permanent repricing table and return navigation. |
+| Workbook and viewer | Verified all six sheets, source rows, exact viewer values, chart ranges and plotted values. The seven Excel charts bind to their numerical tables. Reviewed the rendered workbook and verified the download byte for byte. |
+| Visual and interaction review | Chromium screenshots reviewed at 1440, 768 and 390 CSS px. Also exercised the layout at 320 CSS px. Checked menu and tab keyboard navigation, the workbook download, 15 visible repricing rows, horizontal table scroll within its container and page width. |
+| Regression scope | Canonical research pages, homepage, Investment Banking and Fixed Income Quant HTML remain byte-identical to the base. The CV and original curve evidence files are unchanged. |
+
+### Production record for the refinement
+
+Deployment and live checks are recorded after integration.

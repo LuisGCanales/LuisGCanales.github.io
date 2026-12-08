@@ -1383,10 +1383,12 @@ img {
 .markets-page .markets-hero { padding-block: clamp(3rem, 7vw, 6.4rem); }
 .markets-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.65fr);
   gap: clamp(2.25rem, 5vw, 5.5rem);
   align-items: center;
 }
+.markets-portrait { justify-self: end; width: min(100%, 22rem); }
+.markets-portrait .hero-portrait { aspect-ratio: 1 / 1.08; }
 .markets-page .hero h1 { font-size: clamp(3.4rem, 7.5vw, 7rem); }
 .markets-page .hero-summary { max-width: 35rem; font-size: clamp(1rem, 1.45vw, 1.18rem); }
 .markets-preview {
@@ -1407,27 +1409,14 @@ img {
 .markets-page .section-head:last-child { margin-bottom: 0; }
 .markets-page .kicker { display: block; margin-bottom: 0.65rem; }
 .markets-copy p + p { margin-top: 0.95rem; }
-.markets-related { padding-top: 1.4rem; border-top: 1px solid var(--line-strong); }
+.markets-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.3rem, 4vw, 3rem); align-items: start; }
+.markets-preview figcaption p { margin: 0.6rem 0 0; color: var(--ink-soft); }
+.markets-related { padding: 1.25rem 0; border-block: 1px solid var(--line-strong); }
 .markets-related h3 { margin: 0 0 0.55rem; font: 500 1.5rem/1.2 var(--serif); }
 .markets-related p { max-width: var(--reading); margin: 0; color: var(--slate); }
-.markets-muted { color: var(--slate); font-size: 0.87rem; }
-.markets-workflow {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2.5rem;
-  margin: 0;
-  padding: 0;
-}
-.markets-workflow li { margin-left: 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line-strong); }
-.markets-workflow li::marker { color: var(--copper); font-size: 0.9rem; }
-.markets-workflow h3 { margin: 0; font: 500 1.5rem/1.2 var(--serif); }
-.markets-workflow p { max-width: 30rem; margin: 0.5rem 0 0; color: var(--slate); }
-
 .curve-page .project-hero h1 { font-size: clamp(2.7rem, 6.2vw, 5.75rem); }
 .curve-page .content-section { gap: clamp(1.25rem, 4vw, 3.4rem); padding-block: clamp(3rem, 6vw, 5rem); }
 .curve-page .content-section > * { min-width: 0; }
-.curve-steps { margin: 0 0 1.25rem; padding-left: 1.3rem; color: var(--ink-soft); }
-.curve-steps li + li { margin-top: 0.6rem; }
 .curve-page .curve-full { display: block; }
 .curve-section-intro { margin-bottom: 1.75rem; }
 .curve-section-intro p { max-width: var(--reading); margin: 1rem 0 0; }
@@ -1435,7 +1424,7 @@ img {
 .curve-figure > a { display: block; border: 1px solid var(--line-strong); }
 .curve-figure figcaption { margin-top: 0.7rem; color: var(--slate); font-size: 0.84rem; }
 .curve-table-wrap { width: 100%; overflow-x: auto; margin-block: 0 1.25rem; }
-.curve-table-wrap:focus-visible, .curve-details summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.curve-table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .curve-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .curve-table-wide .curve-table { min-width: 39rem; }
 .curve-table caption { text-align: left; padding: 0.7rem 0; color: var(--ink-soft); }
@@ -1443,10 +1432,41 @@ img {
 .curve-table tbody th { text-align: left; font-weight: 500; }
 .curve-table thead th { background: var(--surface); text-align: left; font-size: 0.83rem; }
 .curve-table td { white-space: nowrap; color: var(--ink-soft); }
-.curve-details { margin-bottom: 1rem; border-block: 1px solid var(--line-strong); }
-.curve-details summary { cursor: pointer; padding: 0.8rem 0; color: var(--copper-bright); }
-.curve-details[open] { padding-bottom: 0.8rem; }
-.curve-details p { color: var(--slate); font-size: 0.86rem; }
+/* Workbook controls and exhibits share the surrounding article palette. */
+.workbook-view { min-width: 0; border: 1px solid var(--line-strong); background: var(--paper-deep); }
+.workbook-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem; border-bottom: 1px solid var(--line-strong); background: var(--surface); }
+.workbook-bar nav { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }
+.workbook-bar nav a { display: block; padding: .45rem .55rem; color: var(--ink-soft); text-decoration: none; font-size: .88rem; }
+.workbook-bar nav a[aria-selected="true"] { background: var(--paper-deep); color: var(--copper-bright); box-shadow: inset 0 -2px var(--copper); }
+.workbook-panel { padding: clamp(.9rem, 3vw, 1.65rem); }
+.workbook-panel[hidden] { display: none; }
+.workbook-panel + .workbook-panel { border-top: 1px solid var(--line); }
+.workbook-panel h3 { margin: 0 0 .55rem; font: 500 clamp(1.35rem, 3vw, 1.8rem)/1.2 var(--serif); }
+.workbook-panel p { margin-bottom: 1rem; overflow-wrap: anywhere; }
+.workbook-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 30rem; gap: .45rem 1rem; padding: .9rem 1rem; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.workbook-controls dd { margin: 0; text-align: right; color: var(--copper-bright); }
+.workbook-notes dt { padding-top: .65rem; font-weight: 600; }
+.workbook-notes dd { margin: .25rem 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.workbook-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1rem; margin-block: 1rem; }
+.workbook-chart { min-width: 0; margin: 0; padding: .75rem; border: 1px solid var(--line); }
+.workbook-chart figcaption { margin-bottom: .6rem; }
+.workbook-chart figcaption span { display: block; color: var(--slate); font-size: .88rem; }
+.workbook-chart-scroll { overflow-x: auto; }
+.workbook-chart-scroll svg { display: block; width: 100%; min-width: 410px; height: auto; }
+.workbook-chart svg text { fill: var(--ink-soft); font: 15.5px sans-serif; }
+.workbook-chart svg line { stroke: var(--line-strong); }
+.workbook-chart svg .workbook-zero { stroke: var(--slate); }
+.workbook-chart svg .workbook-minor-tick { visibility: hidden; }
+.workbook-series-0 { --plot-color: #eeb280; }
+.workbook-series-1 { --plot-color: #85c5e7; }
+.workbook-series-2 { --plot-color: #a1d5a7; }
+.workbook-chart svg :is(circle, rect) { fill: var(--plot-color); }
+.workbook-chart svg polyline { fill: none; stroke: var(--plot-color); stroke-width: 2; }
+.workbook-chart svg .workbook-series-1 polyline { stroke-dasharray: 6 4; }
+.workbook-chart svg .workbook-series-2 polyline { stroke-dasharray: 2 3; }
+.workbook-legend { display: flex; flex-wrap: wrap; gap: .4rem .85rem; list-style: none; margin: .6rem 0 0; padding: 0; font-size: .83rem; }
+.workbook-legend li { color: var(--plot-color); }
+.workbook-bar a:focus-visible, .workbook-panel:focus-visible, .workbook-chart-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .curve-page .curve-links { display: flex; flex-wrap: wrap; gap: 0.45rem 1.35rem; margin-top: 1rem; color: var(--copper-bright); font-size: 0.91rem; }
 .curve-page .curve-downloads { margin-top: 1.5rem; }
 .curve-page section[id], .markets-page section[id] { scroll-margin-top: 1.5rem; }
@@ -1494,14 +1514,20 @@ img {
   body[data-entry-context="markets"] .site-nav { gap: 1.1rem; }
 }
 @media (max-width: 860px) {
-  .markets-hero-grid, .markets-page .section-head { grid-template-columns: minmax(0, 1fr); }
-  .markets-preview { max-width: 34rem; }
+  .markets-page .section-head { grid-template-columns: minmax(0, 1fr); }
+  .markets-portrait { width: min(100%, 17rem); }
+}
+@media (max-width: 650px) {
+  .markets-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .markets-portrait { justify-self: start; }
 }
 @media (max-width: 580px) {
-  .markets-workflow { grid-template-columns: minmax(0, 1fr); }
+  .markets-evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .markets-portrait { width: min(100%, 14rem); }
   .markets-page .hero h1 { font-size: clamp(2.85rem, 12vw, 4.4rem); }
   .markets-page .hero-actions, .curve-page .hero-actions { margin-top: 1.35rem; }
   .curve-table { font-size: 0.81rem; }
   .curve-table td, .curve-table th { padding-inline: 0.35rem; }
   .curve-table thead th { font-size: 0.74rem; }
+  #repricing .curve-table th:first-child { position: sticky; left: 0; background: var(--surface); }
 }

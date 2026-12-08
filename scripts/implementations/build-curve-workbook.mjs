@@ -5,20 +5,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
 const root = resolve(process.argv[2] || fileURLToPath(new URL('../..', import.meta.url)));
-const output = join(root, 'assets/implementations/yield-curve/MXN_Interest_Rate_Curve_Analytics.xlsx');
-const { locality, maxError, methodology, methods, nodes, passCount, quotes, repricing, risk } = await import(
-  pathToFileURL(join(root, 'scripts/implementations/yield-curve-evidence.mjs')).href
+const { dataSheets, formats, overview: workbookOverview, workbook } = await import(
+  pathToFileURL(join(root, 'scripts/implementations/curve-workbook-data.mjs')).href
 );
-
+const output = join(root, 'assets/implementations/yield-curve', workbook);
 const book = Workbook.create();
 const overview = book.worksheets.add('Overview');
-const inputs = book.worksheets.add('Inputs');
-const curve = book.worksheets.add('Curve nodes');
-const check = book.worksheets.add('Repricing');
-const comparison = book.worksheets.add('Interpolation');
-const sensitivity = book.worksheets.add('Quote sensitivity');
-const format = { rate: '0.0000%', df: '0.000000', bp: '0.000', tiny: '0.00E+00' };
-const number = Number;
+const sheets = dataSheets.map(({ name }) => book.worksheets.add(name));
 
 function title(sheet, name, note, widths) {
   sheet.showGridLines = false;
@@ -58,34 +51,25 @@ function data(sheet, headings, rows, formats = {}) {
   sheet.freezePanes.freezeRows(4);
 }
 
-title(overview, 'MXN Interest Rate Curve Analytics', 'F-TIIE OIS · Controlled synthetic experiment · Effective date 18 September 2026', [250, 160, 150, 145]);
+title(overview, 'MXN Interest Rate Curve Analytics', workbookOverview.note, [250, 160, 150, 145]);
 overview.getRange('A4:B8').values = [
   ['Repricing control', 'Result'],
-  ['Inputs imported', null], ['Imported PASS entries', null],
-  ['Maximum absolute error (bp)', null], ['Project PASS tolerance (bp)', 0.01],
+  ...workbookOverview.controls.map(([label, value], index) => [label, index === 3 ? value : null]),
 ];
 overview.getRange('A4:D4').format.fill = '#22435D';
 overview.getRange('A4:D4').format.font = { name: 'Arial', bold: true, color: '#FFFFFF' };
 overview.getRange('A5:B8').format.fill = '#EEF3F7';
 overview.getRange('A4:D8').format.rowHeight = 21;
-const last = 4 + repricing.length;
+const last = 4 + dataSheets.find(({ id }) => id === 'repricing').rows.length;
 overview.getRange('B5:B7').formulas = [
-  [`=COUNT(Inputs!D5:D${4 + quotes.length})`],
+  [`=COUNT(Inputs!D5:D${4 + workbookOverview.controls[0][1]})`],
   [`=COUNTIF(Repricing!E5:E${last},"PASS")`],
   [`=MAX(MAX(Repricing!D5:D${last}),-MIN(Repricing!D5:D${last}))`],
 ];
-overview.getRange('B7').setNumberFormat(format.tiny);
+overview.getRange('B7').setNumberFormat(formats.error);
 overview.getRange('B8').setNumberFormat('0.00');
 
-const notes = [
-  ['How to read the workbook', 'Input quotes, calibrated nodes, repricing results and experiment metrics are saved Python outputs. The three summary controls above are Excel formulas.'],
-  ['Calibration and conventions', 'Selected baseline: simultaneous discount-factor calibration with natural cubic interpolation of continuous zero rates. Final OIS payments define curve pillars.'],
-  ['Scope', 'Synthetic quotes, projected MXMC calendar, ACT/360 and one curve for projection and discounting. Repricing is internal; there is no vendor or observed-market benchmark.'],
-  ['Risk units', 'Central quote shocks are ±1 bp. Quote-to-curve sensitivities are bp of rate response per bp of input quote change. They do not measure monetary DV01, P&L or hedge effectiveness.'],
-  ['Data provenance', 'LuisGCanales/financial-implementations · revision d417418bb8f36f3b8df6d167a8aa08ee4d172556 · fixed-income/yield-curves/evidence/c03'],
-  ['Figures and source links', 'https://luisgcanales.github.io/implementations/yield-curve/'],
-];
-notes.forEach(([label, body], index) => {
+workbookOverview.notes.forEach(([label, body], index) => {
   const row = index + 10;
   overview.getRange(`A${row}`).values = [[label]];
   overview.getRange(`A${row}`).format.font = { name: 'Arial', color: '#17324A', bold: true };
@@ -97,51 +81,58 @@ notes.forEach(([label, body], index) => {
   if (index % 2 === 0) overview.getRange(`A${row}:D${row}`).format.fill = '#EEF3F7';
 });
 
-title(inputs, 'Synthetic F-TIIE OIS input quotes', 'Source: valuation/input_quotes.csv · Annualised par quotes displayed as percentages.', [90, 130, 165, 155]);
-data(inputs, ['Tenor', 'Trade date (ISO)', 'Contractual maturity (ISO)', 'Input par rate'], quotes.map((row) => [
-  row.tenor, row.trade_date, row.contractual_maturity_date, number(row.par_rate),
-]), { 3: format.rate });
+const palette = ['#345F85', '#9D5C2E', '#327262'];
 
-title(curve, 'Calibrated natural cubic curve nodes', 'Source: valuation/curve_nodes.csv · Final payment pillars, dimensionless discount factors and annualised continuous zero rates.', [85, 135, 145, 150, 100, 100, 100, 100, 100, 100, 85, 85]);
-data(curve, ['Tenor', 'Final payment (ISO)', 'Discount factor', 'Continuous zero rate'], nodes.map((row) => [
-  row.tenor, row.pillar_date, number(row.discount_factor), number(row.continuous_zero_rate),
-]), { 2: format.df, 3: format.rate });
-const chart = curve.charts.add('line', [curve.getRange(`A4:A${4 + nodes.length}`), curve.getRange(`D4:D${4 + nodes.length}`)]);
-chart.title = 'Continuous zero rate at each pillar';
-chart.hasLegend = false;
-chart.xAxis = { axisType: 'textAxis', textStyle: { typeface: 'Arial', fontSize: 10 } };
-chart.xAxis.title.text = 'Tenor (category spacing)';
-chart.yAxis = { numberFormatCode: '0.0%', numberFormatSourceLinked: false };
-chart.setPosition('F4', 'L18');
+function addChart(sheet, definition, plot, index) {
+  const { rows, headings, formats: columnFormats } = definition;
+  const { type, title, x, xLabel, yLabel, series, bounds } = plot;
+  const count = series[0].count;
+  const range = (column, start = 0) => count
+    ? sheet.getRangeByIndexes(4 + start, column, count, 1)
+    : sheet.getRangeByIndexes(3, column, rows.length + 1, 1);
+  const chart = sheet.charts.add(type, [
+    range(x), ...series.map(({ col, start }) => range(col, start)),
+  ]);
+  chart.title = title;
+  chart.hasLegend = series.length > 1;
+  chart.xAxis = { axisType: type === 'scatter' ? 'valueAxis' : 'textAxis' };
+  chart.yAxis = {
+    min: bounds[0], max: bounds[1],
+    numberFormatCode: ['rate', 'share'].includes(columnFormats[series[0].col]) ? '0.0%' : '0.###',
+    numberFormatSourceLinked: false,
+  };
+  chart.xAxis.title.text = xLabel;
+  chart.yAxis.title.text = yLabel;
+  series.forEach(({ name }, i) => {
+    chart.series.items[i].name = name;
+    chart.applySeriesStyle(i, {
+      fill: palette[i],
+      ...(type === 'bar' ? {} : { stroke: { fill: palette[i], width: 2 }, marker: { symbol: ['circle', 'diamond', 'square'][i], size: 4, fill: palette[i] } }),
+    });
+  });
+  const left = String.fromCharCode(65 + headings.length + 1);
+  const right = String.fromCharCode(65 + headings.length + 13);
+  const top = 4 + 19 * index;
+  chart.setPosition(left + top, right + (top + 17));
+}
 
-title(check, 'Independent OIS repricing', 'Source: valuation/quote_repricing.csv · Signed error is model par rate minus input quote. Repricing uses a separate path within the project.', [90, 145, 145, 130, 110]);
-data(check, ['Tenor', 'Input par rate', 'Repriced par rate', 'Signed error (bp)', 'Saved status'], repricing.map((row) => [
-  row.tenor, number(row.input_quote), number(row.repriced_quote), number(row.error_bp), row.status,
-]), { 1: format.rate, 2: format.rate, 3: format.tiny });
-
-title(comparison, 'Interpolation and forward recovery', 'Source: methodology/three_method_global_recovery.csv · Same quotes and simultaneous calibration for every method. Tested against the smooth synthetic reference.', [248, 145, 125, 135, 135, 145]);
-data(comparison, ['Interpolation', 'Max quote error (bp)', 'Zero RMSE (bp)', '28D forward RMSE (bp)', '28D forward MAE (bp)', 'Max 28D forward error (bp)'], methodology.map((row) => [
-  methods[row.method], number(row.max_repricing_error_bp), number(row.zero_rmse_bp),
-  number(row.forward_28d_rmse_bp), number(row.forward_28d_mae_bp), number(row.forward_28d_max_abs_error_bp),
-]), { 1: format.tiny, 2: format.bp, 3: format.bp, 4: format.bp, 5: format.bp });
-
-title(sensitivity, 'Quote shock diagnostics and locality', 'Sources: global/global_sensitivity_summary.csv and locality/forward_sensitivity_locality.csv · Central ±1 bp quote shocks. Locality is the sampled absolute forward-response share within ±2 ACT/360 years of the shock pillar.', [240, 105, 125, 140, 147, 125, 133]);
-const localityByShock = new Map(locality.map((row) => [row.method + ':' + row.shock_tenor, row]));
-data(sensitivity, ['Interpolation', 'Shocked tenor', 'Quote bump (bp)', '28D forward RMSE (bp/bp)', 'Peak abs. response (bp/bp)', 'Peak date (ISO)', 'Abs. mass within ±2Y'], risk.map((row) => [
-  methods[row.method], row.shock_tenor, number(row.bump_bp), number(row.forward_sensitivity_rmse_bp_per_bp),
-  number(row.forward_max_abs_sensitivity_bp_per_bp), row.forward_max_abs_sensitivity_date,
-  number(localityByShock.get(row.method + ':' + row.shock_tenor).sensitivity_mass_within_2y),
-]), { 3: format.bp, 4: format.bp, 6: '0.00%' });
+dataSheets.forEach((definition, i) => {
+  const sheet = sheets[i];
+  title(sheet, definition.title, definition.note, definition.widths);
+  const columnFormats = Object.fromEntries(Object.entries(definition.formats).map(([col, type]) => [col, formats[type]]));
+  data(sheet, definition.headings, definition.rows, columnFormats);
+  definition.charts.forEach((plot, index) => addChart(sheet, definition, plot, index));
+});
 
 book.recalculate();
 if (overview.getRange('B5:B7').values.flat().some((value, index) =>
-  value !== [quotes.length, passCount, maxError][index]
+  value !== workbookOverview.controls[index][1]
 )) throw new Error('Workbook control totals differ from saved evidence.');
 
 const previewDir = process.argv[3];
 if (previewDir) {
   await mkdir(previewDir, { recursive: true });
-  for (const sheet of [overview, inputs, curve, check, comparison, sensitivity]) {
+  for (const sheet of [overview, ...sheets]) {
     const preview = await book.render({ sheetName: sheet.name, autoCrop: 'all', scale: 1, format: 'png' });
     await writeFile(join(previewDir, sheet.name + '.png'), new Uint8Array(await preview.arrayBuffer()));
   }
