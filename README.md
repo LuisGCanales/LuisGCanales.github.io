@@ -34,7 +34,10 @@ The reusable curve study is at `/implementations/yield-curve/`.
 Run `npm run build`, `npm run check:markets` and
 `npm run check:investment-banking` before committing generated files.
 The build reads selected CSV exhibits in `assets/implementations/yield-curve/`.
-The Excel workbook is checked in separately. To regenerate it, run
+The curve viewer and Excel workbook share the CSV-backed presentation model in
+`scripts/implementations/curve-workbook-data.mjs`. Run
+`python3 scripts/check-curve-workbook.py` to compare the generated viewer, workbook
+cells and linked chart ranges. The Excel workbook is checked in separately. To regenerate it, run
 `node scripts/implementations/build-curve-workbook.mjs` in a Node environment
 with `@oai/artifact-tool` installed. Its optional arguments are the portfolio
 root and a directory for workbook sheet previews.

@@ -31,6 +31,20 @@ for (const page of [markets, curve]) {
   }
 }
 
+const hero = markets.match(/<section class="hero markets-hero"[\s\S]*?<\/section>/)?.[0] ?? '';
+assert.match(hero, /id="markets-title">Luis Canales<\/h1>/);
+assert.match(hero, /class="hero-portrait" src="\/assets\/images\/luis-canales.jpg"/);
+assert.match(hero, /href="#selected-work"/);
+assert.ok(hero.includes(context.cv));
+assert.ok(!hero.includes(curvePath));
+assert.ok(markets.indexOf('id="markets-research"') < markets.indexOf('id="markets-rates"'));
+const repricingSection = curve.match(/id="repricing"[\s\S]*?<\/section>/)?.[0] ?? '';
+assert.doesNotMatch(repricingSection, /<details| hidden/);
+assert.equal((repricingSection.match(/scope="row"/g) || []).length, 15);
+assert.equal((curve.match(/data-sheet-panel/g) || []).length, 6);
+assert.equal((curve.match(/class="workbook-chart"/g) || []).length, 7);
+assert.match(curve, /href="[^"]*\.xlsx" download/);
+
 assert.equal(quotes.length, 15);
 assert.equal(quotes[0].tenor, '1M');
 assert.equal(quotes.at(-1).tenor, '30Y');
